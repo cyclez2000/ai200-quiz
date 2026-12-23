@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f4f7fb;
+  --canvas-grid: rgba(0, 103, 184, 0.045);
+  --surface: #ffffff;
+  --surface-subtle: #f8fafd;
+  --surface-elevated: #ffffff;
+  --ink: #0b192c;
+  --ink-secondary: #334e68;
+  --ink-muted: #627d98;
+  --border: #dce3ec;
+  --border-strong: #bcccdc;
+  --azure: #0067b8;
+  --azure-hover: #005499;
+  --azure-soft: #e8f3fc;
+  --azure-border: #99c7ed;
+  --teal: #0d9488;
+  --teal-soft: #e6f7f5;
+  --teal-border: #82d9cf;
+  --crimson: #dc2626;
+  --crimson-soft: #fef2f2;
+  --crimson-border: #fca5a5;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --shadow-card: 0 1px 2px rgba(11, 25, 44, 0.05), 0 8px 24px -12px rgba(11, 25, 44, 0.08);
+  --shadow-float: 0 12px 32px -8px rgba(11, 25, 44, 0.16);
+}
+
+:root[data-theme="dark"] {
+  --canvas: #0b1220;
+  --canvas-grid: rgba(56, 189, 248, 0.04);
+  --surface: #111b2e;
+  --surface-subtle: #16233a;
+  --surface-elevated: #1a2942;
+  --ink: #f0f4f8;
+  --ink-secondary: #bcccdc;
+  --ink-muted: #829ab1;
+  --border: #243552;
+  --border-strong: #344a6e;
+  --azure: #38a3f1;
+  --azure-hover: #5cb6f8;
+  --azure-soft: rgba(56, 163, 241, 0.14);
+  --azure-border: rgba(56, 163, 241, 0.42);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --teal-border: rgba(45, 212, 191, 0.4);
+  --crimson: #f87171;
+  --crimson-soft: rgba(248, 113, 113, 0.14);
+  --crimson-border: rgba(248, 113, 113, 0.4);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --amber-border: rgba(251, 191, 36, 0.4);
+  --code-bg: #070d19;
+  --code-ink: #e2e8f0;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -12px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+.font-display {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-tech {
+  font-family: "Cascadia Code", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+/* White exam screenshots sit cleanly in both light and dark modes */
+.exam-figure-frame {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .exam-figure-frame {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
